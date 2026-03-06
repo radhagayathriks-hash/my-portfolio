@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Radha Gayathri Kodeboyina — DevOps Engineer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-family: 'Inter', sans-serif; }
+    body { background: #020617; color: #f8fafc; }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #475569; }
+    ::selection { background: rgba(59,130,246,0.3); color: white; }
+
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeInLeft { from { opacity: 0; transform: translateX(-30px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes bounceY { 0%,100% { transform: translateY(0); } 50% { transform: translateY(10px); } }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.5; } }
+    @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0; } }
+    @keyframes slideDown { from { opacity: 0; max-height: 0; } to { opacity: 1; max-height: 500px; } }
+
+    .animate-fade-up { animation: fadeInUp 0.8s ease forwards; }
+    .animate-bounce-y { animation: bounceY 2s ease-in-out infinite; }
+    .animate-pulse-dot { animation: pulse 2s ease-in-out infinite; }
+
+    .section-divider {
+      position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; height: 1px;
+      background: linear-gradient(to right, transparent, rgba(255,255,255,0.1), transparent);
+    }
+
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-left { opacity: 0; transform: translateX(-30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal-left.visible { opacity: 1; transform: translateX(0); }
+
+    .card-hover {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.06);
+      transition: border-color 0.5s, background 0.5s, transform 0.3s;
+    }
+    .card-hover:hover {
+      border-color: rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.04);
+    }
+
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; transition: all 0.5s; }
+    nav.scrolled { background: rgba(2,6,23,0.85); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255,255,255,0.05); box-shadow: 0 25px 50px rgba(0,0,0,0.5); }
+    .nav-link { padding: 8px 16px; font-size: 14px; color: #94a3b8; border-radius: 8px; cursor: pointer; transition: all 0.3s; border: none; background: none; }
+    .nav-link:hover { color: white; background: rgba(255,255,255,0.05); }
+
+    .grid-bg {
+      background-image: linear-gradient(rgba(255,255,255,.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.1) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    .timeline-line { position: absolute; left: 16px; top: 0; bottom: 0; width: 1px; background: linear-gradient(to bottom, rgba(59,130,246,0.5), rgba(59,130,246,0.2), transparent); }
+    .timeline-dot { position: absolute; left: 10px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: #3b82f6; box-shadow: 0 0 0 4px #020617; }
+
+    #mobile-menu { display: none; overflow: hidden; }
+    #mobile-menu.open { display: block; animation: slideDown 0.3s ease forwards; }
+
+    .typing-cursor { display: inline-block; width: 2px; height: 24px; background: #60a5fa; margin-left: 4px; vertical-align: middle; animation: blink 1s step-end infinite; }
+
+    .grad-blue-emerald { background: linear-gradient(to right, #60a5fa, #3b82f6, #34d399); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .grad-about { background: linear-gradient(to right, #60a5fa, #34d399); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+    .tag-blue { background: rgba(59,130,246,0.1); border: 1px solid rgba(59,130,246,0.2); color: #60a5fa; }
+    .tag-emerald { background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.2); color: #34d399; }
+    .tag-violet { background: rgba(139,92,246,0.1); border: 1px solid rgba(139,92,246,0.2); color: #a78bfa; }
+    .tag-amber { background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.2); color: #fbbf24; }
+    .tag-rose { background: rgba(244,63,94,0.1); border: 1px solid rgba(244,63,94,0.2); color: #fb7185; }
+    .tag-cyan { background: rgba(6,182,212,0.1); border: 1px solid rgba(6,182,212,0.2); color: #22d3ee; }
+    .tag-indigo { background: rgba(99,102,241,0.1); border: 1px solid rgba(99,102,241,0.2); color: #818cf8; }
+    .tag-pink { background: rgba(236,72,153,0.1); border: 1px solid rgba(236,72,153,0.2); color: #f472b6; }
+
+    .grad-bg-blue { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+    .grad-bg-emerald { background: linear-gradient(135deg, #10b981, #059669); }
+    .grad-bg-violet { background: linear-gradient(135deg, #8b5cf6, #7c3aed); }
+    .grad-bg-amber { background: linear-gradient(135deg, #f59e0b, #d97706); }
+    .grad-bg-rose { background: linear-gradient(135deg, #f43f5e, #e11d48); }
+    .grad-bg-cyan { background: linear-gradient(135deg, #06b6d4, #0891b2); }
+    .grad-bg-indigo { background: linear-gradient(135deg, #6366f1, #4f46e5); }
+    .grad-bg-pink { background: linear-gradient(135deg, #ec4899, #db2777); }
+    .grad-bg-blue-emerald { background: linear-gradient(135deg, #3b82f6, #10b981); }
+    .grad-bg-blue-cyan { background: linear-gradient(135deg, #3b82f6, #06b6d4); }
+    .grad-bg-emerald-teal { background: linear-gradient(135deg, #10b981, #14b8a6); }
+    .grad-bg-violet-purple { background: linear-gradient(135deg, #8b5cf6, #a855f7); }
+
+    .dark-input {
+      width: 100%; padding: 12px 16px; background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.1); border-radius: 12px;
+      color: white; font-size: 14px; font-family: inherit; outline: none;
+      transition: border-color 0.3s;
+    }
+    .dark-input::placeholder { color: #475569; }
+    .dark-input:focus { border-color: rgba(59,130,246,0.5); }
+    .dark-input.textarea { resize: none; height: 140px; }
+
+    .btn-primary {
+      padding: 14px 32px; background: linear-gradient(to right, #2563eb, #3b82f6);
+      color: white; font-weight: 500; border-radius: 12px; border: none; cursor: pointer;
+      box-shadow: 0 10px 30px rgba(59,130,246,0.25); transition: all 0.3s; font-size: 15px;
+    }
+    .btn-primary:hover { background: linear-gradient(to right, #3b82f6, #60a5fa); box-shadow: 0 10px 30px rgba(59,130,246,0.4); transform: scale(1.03); }
+    .btn-outline {
+      padding: 14px 32px; border: 1px solid rgba(255,255,255,0.1);
+      color: white; font-weight: 500; border-radius: 12px; background: none; cursor: pointer;
+      transition: all 0.3s; font-size: 15px;
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.2); }
+    .btn-send {
+      width: 100%; padding: 14px; background: linear-gradient(to right, #2563eb, #3b82f6);
+      color: white; font-weight: 500; border-radius: 12px; border: none; cursor: pointer;
+      box-shadow: 0 10px 30px rgba(59,130,246,0.2); transition: all 0.3s; font-size: 15px; font-family: inherit;
+    }
+    .btn-send:hover { background: linear-gradient(to right, #3b82f6, #60a5fa); }
+
+    .contact-item { display: flex; align-items: center; gap: 16px; text-decoration: none; }
+    .contact-icon { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; transition: all 0.3s; flex-shrink: 0; }
+    .contact-icon-blue { background: rgba(59,130,246,0.1); border: 1px solid rgba(59,130,246,0.2); }
+    .contact-icon-blue:hover { background: rgba(59,130,246,0.2); }
+    .contact-icon-emerald { background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.2); }
+    .contact-icon-emerald:hover { background: rgba(16,185,129,0.2); }
+    .contact-icon-violet { background: rgba(139,92,246,0.1); border: 1px solid rgba(139,92,246,0.2); }
+    .contact-icon-cyan { background: rgba(6,182,212,0.1); border: 1px solid rgba(6,182,212,0.2); }
+    .contact-icon-cyan:hover { background: rgba(6,182,212,0.2); }
+
+    .skill-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+    @media (max-width: 768px) {
+      .desktop-nav { display: none; }
+      .mobile-toggle { display: flex; }
+    }
+    @media (min-width: 769px) {
+      .mobile-toggle { display: none; }
+      #mobile-menu { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div style="max-width:1280px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;">
+    <button onclick="scrollTo('#home')" style="display:flex;align-items:center;gap:8px;background:none;border:none;cursor:pointer;">
+      <div class="grad-bg-blue-emerald" style="width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+      </div>
+      <span style="color:white;font-weight:700;font-size:18px;">Radha<span style="color:#60a5fa;">.dev</span></span>
+    </button>
+    <div class="desktop-nav" style="display:flex;align-items:center;gap:4px;">
+      <button class="nav-link" onclick="scrollTo('#home')">Home</button>
+      <button class="nav-link" onclick="scrollTo('#about')">About</button>
+      <button class="nav-link" onclick="scrollTo('#skills')">Skills</button>
+      <button class="nav-link" onclick="scrollTo('#experience')">Experience</button>
+      <button class="nav-link" onclick="scrollTo('#projects')">Projects</button>
+      <button class="nav-link" onclick="scrollTo('#certifications')">Certifications</button>
+      <button class="nav-link" onclick="scrollTo('#contact')">Contact</button>
+      <a href="#" target="_blank" style="margin-left:12px;padding:8px 20px;font-size:14px;font-weight:500;color:white;background:linear-gradient(to right,#2563eb,#3b82f6);border-radius:8px;text-decoration:none;box-shadow:0 5px 20px rgba(59,130,246,0.2);">Resume ↓</a>
+    </div>
+    <button class="mobile-toggle" onclick="toggleMenu()" style="background:none;border:none;color:white;padding:8px;cursor:pointer;">
+      <svg id="menu-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      <svg id="close-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" style="display:none;"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div id="mobile-menu" style="background:rgba(2,6,23,0.97);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,0.05);">
+    <div style="padding:16px 24px;display:flex;flex-direction:column;gap:4px;">
+      <button class="nav-link" style="text-align:left;width:100%;padding:12px 16px;" onclick="scrollTo('#home');toggleMenu()">Home</button>
+      <button class="nav-link" style="text-align:left;width:100%;padding:12px 16px;" onclick="scrollTo('#about');toggleMenu()">About</button>
+      <button class="nav-link" style="text-align:left;width:100%;padding:12px 16px;" onclick="scrollTo('#skills');toggleMenu()">Skills</button>
+      <button class="nav-link" style="text-align:left;width:100%;padding:12px 16px;" onclick="scrollTo('#experience');toggleMenu()">Experience</button>
+      <button class="nav-link" style="text-align:left;width:100%;padding:12px 16px;" onclick="scrollTo('#projects');toggleMenu()">Projects</button>
+      <button class="nav-link" style="text-align:left;width:100%;padding:12px 16px;" onclick="scrollTo('#certifications');toggleMenu()">Certifications</button>
+      <button class="nav-link" style="text-align:left;width:100%;padding:12px 16px;" onclick="scrollTo('#contact');toggleMenu()">Contact</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home" style="position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;">
+  <div style="position:absolute;inset:0;background:#020617;">
+    <div style="position:absolute;top:25%;left:-128px;width:384px;height:384px;background:rgba(37,99,235,0.2);border-radius:50%;filter:blur(128px);"></div>
+    <div style="position:absolute;bottom:25%;right:-128px;width:384px;height:384px;background:rgba(16,185,129,0.1);border-radius:50%;filter:blur(128px);"></div>
+    <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:600px;background:rgba(59,130,246,0.05);border-radius:50%;filter:blur(200px);"></div>
+  </div>
+  <div class="grid-bg" style="position:absolute;inset:0;opacity:0.03;"></div>
+  <div style="position:relative;z-index:10;max-width:900px;margin:0 auto;padding:0 24px;text-align:center;" class="animate-fade-up">
+    <div style="display:inline-flex;align-items:center;gap:8px;padding:8px 20px;border-radius:999px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);margin-bottom:32px;">
+      <span class="animate-pulse-dot" style="width:8px;height:8px;border-radius:50%;background:#34d399;display:inline-block;"></span>
+      <span style="font-size:14px;color:#94a3b8;">Open to opportunities · Remote &amp; Hybrid · UK</span>
+    </div>
+    <h1 style="font-size:clamp(3rem,8vw,5rem);font-weight:900;letter-spacing:-2px;color:white;line-height:1.1;margin-bottom:24px;">
+      Radha Gayathri
+      <span class="grad-blue-emerald" style="display:block;">Kodeboyina</span>
+    </h1>
+    <div style="height:48px;display:flex;align-items:center;justify-content:center;margin-bottom:32px;">
+      <span style="font-size:clamp(1rem,2.5vw,1.4rem);color:#94a3b8;font-weight:300;" id="typing-text"></span><span class="typing-cursor"></span>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:24px;margin-bottom:48px;font-size:14px;color:#64748b;">
+      <span style="display:flex;align-items:center;gap:8px;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Aberdeen, UK
+      </span>
+      <span style="display:flex;align-items:center;gap:8px;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        radhagayathri.ks@gmail.com
+      </span>
+      <a href="https://www.linkedin.com/in/radha-gayathri/" target="_blank" style="display:flex;align-items:center;gap:8px;color:#64748b;text-decoration:none;transition:color 0.3s;" onmouseover="this.style.color='#60a5fa'" onmouseout="this.style.color='#64748b'">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+    </div>
+    <div style="display:flex;justify-content:center;margin-bottom:24px;">
+      <span style="display:inline-flex;align-items:center;gap:8px;padding:8px 20px;border-radius:999px;background:rgba(52,211,153,0.07);border:1px solid rgba(52,211,153,0.2);font-size:14px;color:#34d399;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        Open to remote / hybrid roles across the UK
+      </span>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px;">
+      <button class="btn-primary" onclick="scrollTo('#experience')">View My Work</button>
+      <button class="btn-outline" onclick="scrollTo('#contact')">Get In Touch</button>
+    </div>
+  </div>
+  <div style="position:absolute;bottom:40px;left:50%;transform:translateX(-50%);" class="animate-bounce-y">
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" style="position:relative;padding:64px 0;background:#020617;">
+  <div class="section-divider"></div>
+  <div style="max-width:1152px;margin:0 auto;padding:0 24px;">
+    <div class="reveal">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+        <div style="width:48px;height:1px;background:#3b82f6;"></div>
+        <span style="color:#60a5fa;font-size:14px;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;">About Me</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr;gap:64px;">
+        <div style="max-width:720px;">
+          <h2 style="font-size:clamp(2rem,5vw,3rem);font-weight:800;color:white;margin-bottom:32px;line-height:1.15;">
+            Building reliable systems
+            <span class="grad-about"> that scale.</span>
+          </h2>
+          <div style="display:flex;flex-direction:column;gap:20px;color:#94a3b8;font-size:17px;line-height:1.8;">
+            <p>I'm a DevOps Engineer who thrives at the intersection of development and operations. Over the past four years, I've been automating everything that moves — from CI/CD pipelines to Kubernetes deployments — turning complex infrastructure into streamlined, repeatable processes.</p>
+            <p>At Accenture, I led containerized deployments on Kubernetes, managed Helm charts across multiple environments, and streamlined Jenkins pipelines that cut delivery times in half. I've administered AWS infrastructure end-to-end, remediated security vulnerabilities to achieve zero critical findings, and been recognized by clients for swiftly handling high-priority production incidents.</p>
+            <p>I believe great infrastructure is invisible — when everything works seamlessly, that's when you know the DevOps is done right.</p>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:16px;max-width:500px;">
+          <div class="card-hover" style="padding:24px;border-radius:16px;">
+            <div class="grad-bg-blue" style="width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
+            <div style="font-size:28px;font-weight:800;color:white;margin-bottom:4px;">4+</div>
+            <div style="font-size:13px;color:#64748b;">Years of Experience</div>
+          </div>
+          <div class="card-hover" style="padding:24px;border-radius:16px;">
+            <div class="grad-bg-emerald" style="width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+            </div>
+            <div style="font-size:28px;font-weight:800;color:white;margin-bottom:4px;">50%+</div>
+            <div style="font-size:13px;color:#64748b;">Delivery Speed Boost</div>
+          </div>
+          <div class="card-hover" style="padding:24px;border-radius:16px;">
+            <div class="grad-bg-violet" style="width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div style="font-size:28px;font-weight:800;color:white;margin-bottom:4px;">80%</div>
+            <div style="font-size:13px;color:#64748b;">Manual Effort Reduced</div>
+          </div>
+          <div class="card-hover" style="padding:24px;border-radius:16px;">
+            <div class="grad-bg-amber" style="width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div style="font-size:28px;font-weight:800;color:white;margin-bottom:4px;">Zero</div>
+            <div style="font-size:13px;color:#64748b;">Critical Vulnerabilities</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" style="position:relative;padding:56px 0;background:#020617;">
+  <div class="section-divider"></div>
+  <div style="max-width:1152px;margin:0 auto;padding:0 24px;">
+    <div class="reveal">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+        <div style="width:48px;height:1px;background:#3b82f6;"></div>
+        <span style="color:#60a5fa;font-size:14px;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;">Technical Arsenal</span>
+      </div>
+      <h2 style="font-size:clamp(2rem,5vw,3rem);font-weight:800;color:white;margin-bottom:16px;">Skills &amp; Tools</h2>
+      <p style="color:#94a3b8;font-size:17px;margin-bottom:32px;max-width:600px;">The technologies and platforms I work with daily to build, deploy, and maintain reliable cloud infrastructure.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;">
+      <div class="card-hover reveal" style="padding:24px;border-radius:16px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:20px;"><div class="skill-dot" style="background:#3b82f6;"></div><h3 style="font-size:13px;font-weight:600;color:#60a5fa;">Version Control</h3></div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;"><span class="tag-blue" style="padding:6px 12px;font-size:12px;font-weight:500;border-radius:8px;">Git</span><span class="tag-blue" style="padding:6px 12px;font-size:12px;font-weight:500;border-radius:8px;">InnerSource</span></div>
+      </div>
+      <div class="card-hover reveal" style="padding:24px;border-radius:16px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:20px;"><div class="skill-dot" style="background:#10b981;"></div><h3 style="font-size:13px;font-weight:600;color:#34d399;">Containers &amp; Orchestration</h3></div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;"><span class="tag-emerald" style="padding:6px 12px;font-size:12px;font-weight:500;border-radius:8px;">Kubernetes</span><span class="tag-emerald" style="padding:6px 12px;font-size:12px;font-weight:500;border-radius:8px;">Docker</span></div>
+      </div>
+      <div class="card-hover reveal" style="padding:24px;border-radius:16px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:20px;"><div class="skill-dot" style="background:#8b5cf6;"></div><h3 style="font-size:13px;font-weight:600;color:#a78bfa;">CI/CD / Deployment</h3></div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;"><span class="tag-violet" style="padding:6px 12px;font-size:12px;font-weight:500;border-radius:8px;">Jenkins</span><span class="tag-violet" style="padding:6px 12px;font-size:12px;font-weight:500;border-radius:8px;">Azure DevOps</span><span class="tag-violet" style="padding:6px 12px;font-size:12px;font-weight:500;border-radius:8px;">Helm</span></div>
+      </div>
+      <div class="card-hover reveal" style="padding:24px;border-radius:16px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:20px;"><div class="skill-dot" style="background:#f59e0b;"></div><h3 style="font-size:13px;font-weight:600;color:#fbbf24;">Security Tools</h3></div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;"><span class="tag-amber" style="padding:6px 12px;font-size:12px;font-weight:500;border-radius:8px;">HashiCorp Vault</span><span class="tag-amber" style="padding:6px 12px;font-size:12px;font-weight:500;border-radius:8px;">Keycloak</span></div>
+      </div>
+      <div class="card-hover reveal" style="padding:24px;border-radius:16px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:20px;"><div class="skill-dot" style="background:#f43f5e;"></div><h3 style="font-size:13px;font-weight:600;color:#fb7185;">Project Tracking</h3></div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;"><span class="tag-rose" style="padding:6px 12px;font-size:12px;font-weight:500;border-radius:8px;">JIRA</span><span class="tag-rose" style="padding:6px 12px;font-size:12px;font-weight:500;border-radius:8px;">ServiceNow</span><span class="tag-rose" style="padding:6px 12px;font-size:12px;font-weight:500;border-radius:8px;">Azure Boards</span></div>
+      </div>
+      <div class="card-hover reveal" style="padding:24px;border-radius:16px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:20px;"><div class="skill-dot" style="background:#06b6d4;"></div><h3 style="font-size:13px;font-weight:600;color:#22d3ee;">Cloud Platforms</h3></div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;"><span class="tag-cyan" style="padding:6px 12px;font-size:12px;font-weight:500;border-radius:8px;">AWS</span><span class="tag-cyan" style="padding:6px 12px;font-size:12px;font-weight:500;border-radius:8px;">Azure</span></div>
+      </div>
+      <div class="card-hover reveal" style="padding:24px;border-radius:16px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:20px;"><div class="skill-dot" style="background:#10b981;"></div><h3 style="font-size:13px;font-weight:600;color:#34d399;">Operating Systems</h3></div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;"><span class="tag-emerald" style="padding:6px 12px;font-size:12px;font-weight:500;border-radius:8px;">Linux</span><span class="tag-emerald" style="padding:6px 12px;font-size:12px;font-weight:500;border-radius:8px;">Windows</span></div>
+      </div>
+      <div class="card-hover reveal" style="padding:24px;border-radius:16px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:20px;"><div class="skill-dot" style="background:#f59e0b;"></div><h3 style="font-size:13px;font-weight:600;color:#fbbf24;">Infrastructure as Code</h3></div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;"><span class="tag-amber" style="padding:6px 12px;font-size:12px;font-weight:500;border-radius:8px;">Terraform</span><span class="tag-amber" style="padding:6px 12px;font-size:12px;font-weight:500;border-radius:8px;">YAML</span><span class="tag-amber" style="padding:6px 12px;font-size:12px;font-weight:500;border-radius:8px;">Groovy</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" style="position:relative;padding:56px 0;background:#020617;">
+  <div class="section-divider"></div>
+  <div style="max-width:900px;margin:0 auto;padding:0 24px;">
+    <div class="reveal">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;"><div style="width:48px;height:1px;background:#3b82f6;"></div><span style="color:#60a5fa;font-size:14px;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;">Career Path</span></div>
+      <h2 style="font-size:clamp(2rem,5vw,3rem);font-weight:800;color:white;margin-bottom:16px;">Experience</h2>
+      <p style="color:#94a3b8;font-size:17px;margin-bottom:32px;max-width:600px;">A timeline of my professional journey — from healthcare analytics to DevOps engineering.</p>
+    </div>
+    <div style="position:relative;">
+      <div class="timeline-line"></div>
+      <div style="display:flex;flex-direction:column;gap:48px;">
+
+        <div class="reveal-left" style="position:relative;padding-left:64px;">
+          <div class="timeline-dot"></div>
+          <div class="card-hover" style="padding:32px;border-radius:16px;">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-bottom:16px;">
+              <div><h3 style="font-size:20px;font-weight:700;color:white;">DevOps Engineer</h3><div style="display:flex;align-items:center;gap:8px;margin-top:4px;color:#60a5fa;"><span style="font-weight:500;">Accenture</span><span style="color:#475569;font-size:14px;">· GenWizard Reverse Engineering</span></div></div>
+              <div style="font-size:14px;color:#64748b;">Jun 2022 — Sep 2025</div>
+            </div>
+            <ul style="display:flex;flex-direction:column;gap:8px;margin-bottom:20px;">
+              <li style="display:flex;gap:12px;color:#94a3b8;font-size:14px;line-height:1.7;"><span style="width:4px;height:4px;border-radius:50%;background:#475569;margin-top:10px;flex-shrink:0;"></span>Deployed containerised applications on Kubernetes, leveraging rollout strategies and health checks to deliver stable, efficient releases.</li>
+              <li style="display:flex;gap:12px;color:#94a3b8;font-size:14px;line-height:1.7;"><span style="width:4px;height:4px;border-radius:50%;background:#475569;margin-top:10px;flex-shrink:0;"></span>Maintained and versioned Helm charts across multiple environments for consistent, standardised Kubernetes deployments.</li>
+              <li style="display:flex;gap:12px;color:#94a3b8;font-size:14px;line-height:1.7;"><span style="width:4px;height:4px;border-radius:50%;background:#475569;margin-top:10px;flex-shrink:0;"></span>Streamlined Jenkins CI/CD pipelines to automate Docker builds, Helm packaging, artifact publishing and K8s deployments — boosting delivery speed by 50%+.</li>
+              <li style="display:flex;gap:12px;color:#94a3b8;font-size:14px;line-height:1.7;"><span style="width:4px;height:4px;border-radius:50%;background:#475569;margin-top:10px;flex-shrink:0;"></span>Administered AWS cloud infrastructure lifecycle: cluster provisioning, decommissioning, and auto-scaling for cost optimisation.</li>
+              <li style="display:flex;gap:12px;color:#94a3b8;font-size:14px;line-height:1.7;"><span style="width:4px;height:4px;border-radius:50%;background:#475569;margin-top:10px;flex-shrink:0;"></span>Remediated AWS security vulnerabilities, achieving zero critical findings and full compliance with security standards.</li>
+              <li style="display:flex;gap:12px;color:#94a3b8;font-size:14px;line-height:1.7;"><span style="width:4px;height:4px;border-radius:50%;background:#475569;margin-top:10px;flex-shrink:0;"></span>Optimised incident handling by standardising L2/L3 documentation, reducing MTTR and enhancing system reliability.</li>
+              <li style="display:flex;gap:12px;color:#94a3b8;font-size:14px;line-height:1.7;"><span style="width:4px;height:4px;border-radius:50%;background:#475569;margin-top:10px;flex-shrink:0;"></span>Acknowledged by client for swiftly managing high-priority production incidents and maintaining application stability.</li>
+              <li style="display:flex;gap:12px;color:#94a3b8;font-size:14px;line-height:1.7;"><span style="width:4px;height:4px;border-radius:50%;background:#475569;margin-top:10px;flex-shrink:0;"></span>Delivered knowledge transfer sessions and mentored new team members, accelerating onboarding and improving team productivity.</li>
+            </ul>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <span class="tag-blue" style="padding:4px 12px;font-size:12px;font-weight:500;border-radius:8px;">Kubernetes</span>
+              <span class="tag-blue" style="padding:4px 12px;font-size:12px;font-weight:500;border-radius:8px;">Jenkins</span>
+              <span class="tag-blue" style="padding:4px 12px;font-size:12px;font-weight:500;border-radius:8px;">AWS</span>
+              <span class="tag-blue" style="padding:4px 12px;font-size:12px;font-weight:500;border-radius:8px;">Helm</span>
+              <span class="tag-blue" style="padding:4px 12px;font-size:12px;font-weight:500;border-radius:8px;">Docker</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal-left" style="position:relative;padding-left:64px;">
+          <div class="timeline-dot"></div>
+          <div class="card-hover" style="padding:32px;border-radius:16px;">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-bottom:16px;">
+              <div><h3 style="font-size:20px;font-weight:700;color:white;">Data Engineer</h3><div style="display:flex;align-items:center;gap:8px;margin-top:4px;color:#60a5fa;"><span style="font-weight:500;">Accenture</span><span style="color:#475569;font-size:14px;">· CVS Health USA (Healthcare)</span></div></div>
+              <div style="font-size:14px;color:#64748b;">Feb 2022 — May 2022</div>
+            </div>
+            <ul style="display:flex;flex-direction:column;gap:8px;margin-bottom:20px;">
+              <li style="display:flex;gap:12px;color:#94a3b8;font-size:14px;line-height:1.7;"><span style="width:4px;height:4px;border-radius:50%;background:#475569;margin-top:10px;flex-shrink:0;"></span>Implemented Tidal Enterprise Scheduler by creating parameter files and scheduling jobs across multiple time zones.</li>
+              <li style="display:flex;gap:12px;color:#94a3b8;font-size:14px;line-height:1.7;"><span style="width:4px;height:4px;border-radius:50%;background:#475569;margin-top:10px;flex-shrink:0;"></span>Generated data dictionaries for Encryption, Masking, Hive, and BigQuery to support compliance requirements.</li>
+              <li style="display:flex;gap:12px;color:#94a3b8;font-size:14px;line-height:1.7;"><span style="width:4px;height:4px;border-radius:50%;background:#475569;margin-top:10px;flex-shrink:0;"></span>Performed root cause analysis of incidents and ensured accurate documentation on the ticketing platform.</li>
+            </ul>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <span class="tag-blue" style="padding:4px 12px;font-size:12px;font-weight:500;border-radius:8px;">Tidal Scheduler</span>
+              <span class="tag-blue" style="padding:4px 12px;font-size:12px;font-weight:500;border-radius:8px;">BigQuery</span>
+              <span class="tag-blue" style="padding:4px 12px;font-size:12px;font-weight:500;border-radius:8px;">Hive</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal-left" style="position:relative;padding-left:64px;">
+          <div class="timeline-dot"></div>
+          <div class="card-hover" style="padding:32px;border-radius:16px;">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-bottom:16px;">
+              <div><h3 style="font-size:20px;font-weight:700;color:white;">Business Analyst</h3><div style="display:flex;align-items:center;gap:8px;margin-top:4px;color:#60a5fa;"><span style="font-weight:500;">KJ Systems</span><span style="color:#475569;font-size:14px;">· EHR Your Way</span></div></div>
+              <div style="font-size:14px;color:#64748b;">Mar 2021 — Aug 2021</div>
+            </div>
+            <ul style="display:flex;flex-direction:column;gap:8px;margin-bottom:20px;">
+              <li style="display:flex;gap:12px;color:#94a3b8;font-size:14px;line-height:1.7;"><span style="width:4px;height:4px;border-radius:50%;background:#475569;margin-top:10px;flex-shrink:0;"></span>Developed a strong understanding of healthcare domain workflows to guide users and resolve queries in real time.</li>
+              <li style="display:flex;gap:12px;color:#94a3b8;font-size:14px;line-height:1.7;"><span style="width:4px;height:4px;border-radius:50%;background:#475569;margin-top:10px;flex-shrink:0;"></span>Established user guides and FAQs, reducing repeat queries and improving resolution efficiency.</li>
+            </ul>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <span class="tag-blue" style="padding:4px 12px;font-size:12px;font-weight:500;border-radius:8px;">Healthcare</span>
+              <span class="tag-blue" style="padding:4px 12px;font-size:12px;font-weight:500;border-radius:8px;">Documentation</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" style="position:relative;padding:56px 0;background:#020617;">
+  <div class="section-divider"></div>
+  <div style="max-width:1152px;margin:0 auto;padding:0 24px;">
+    <div class="reveal">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;"><div style="width:48px;height:1px;background:#3b82f6;"></div><span style="color:#60a5fa;font-size:14px;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;">Featured Work</span></div>
+      <h2 style="font-size:clamp(2rem,5vw,3rem);font-weight:800;color:white;margin-bottom:16px;">Projects</h2>
+      <p style="color:#94a3b8;font-size:17px;margin-bottom:32px;max-width:600px;">Key projects where I've made measurable impact.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px;">
+
+      <div class="card-hover reveal" style="padding:32px;border-radius:16px;display:flex;flex-direction:column;">
+        <div class="grad-bg-blue-cyan" style="width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:24px;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+        </div>
+        <h3 style="font-size:20px;font-weight:700;color:white;margin-bottom:4px;">GenWizard Reverse Engineering</h3>
+        <p style="font-size:13px;color:#64748b;margin-bottom:16px;">Accenture</p>
+        <p style="color:#94a3b8;font-size:14px;line-height:1.7;margin-bottom:24px;">Led containerized application deployments on Kubernetes at scale, building a fully automated CI/CD pipeline ecosystem from Docker builds to production releases.</p>
+        <div style="margin-bottom:24px;flex:1;">
+          <ul style="display:flex;flex-direction:column;gap:8px;">
+            <li style="display:flex;gap:8px;font-size:13px;color:rgba(52,211,153,0.8);"><span style="color:#10b981;">↗</span>50%+ faster delivery through Jenkins automation</li>
+            <li style="display:flex;gap:8px;font-size:13px;color:rgba(52,211,153,0.8);"><span style="color:#10b981;">↗</span>80% reduction in manual deployment efforts</li>
+            <li style="display:flex;gap:8px;font-size:13px;color:rgba(52,211,153,0.8);"><span style="color:#10b981;">↗</span>Zero critical AWS security vulnerabilities</li>
+          </ul>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <span style="padding:4px 10px;font-size:11px;border-radius:6px;background:rgba(255,255,255,0.05);color:#94a3b8;border:1px solid rgba(255,255,255,0.05);">Kubernetes</span>
+          <span style="padding:4px 10px;font-size:11px;border-radius:6px;background:rgba(255,255,255,0.05);color:#94a3b8;border:1px solid rgba(255,255,255,0.05);">Jenkins</span>
+          <span style="padding:4px 10px;font-size:11px;border-radius:6px;background:rgba(255,255,255,0.05);color:#94a3b8;border:1px solid rgba(255,255,255,0.05);">Docker</span>
+          <span style="padding:4px 10px;font-size:11px;border-radius:6px;background:rgba(255,255,255,0.05);color:#94a3b8;border:1px solid rgba(255,255,255,0.05);">Helm</span>
+          <span style="padding:4px 10px;font-size:11px;border-radius:6px;background:rgba(255,255,255,0.05);color:#94a3b8;border:1px solid rgba(255,255,255,0.05);">AWS</span>
+        </div>
+      </div>
+
+      <div class="card-hover reveal" style="padding:32px;border-radius:16px;display:flex;flex-direction:column;">
+        <div class="grad-bg-emerald-teal" style="width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:24px;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+        </div>
+        <h3 style="font-size:20px;font-weight:700;color:white;margin-bottom:4px;">CVS Health USA — Data Engineering</h3>
+        <p style="font-size:13px;color:#64748b;margin-bottom:16px;">Accenture</p>
+        <p style="color:#94a3b8;font-size:14px;line-height:1.7;margin-bottom:24px;">Built data orchestration and compliance infrastructure for a major US healthcare provider, managing cross-timezone job scheduling and data governance pipelines.</p>
+        <div style="margin-bottom:24px;flex:1;">
+          <ul style="display:flex;flex-direction:column;gap:8px;">
+            <li style="display:flex;gap:8px;font-size:13px;color:rgba(52,211,153,0.8);"><span style="color:#10b981;">↗</span>Multi-timezone job scheduling with Tidal</li>
+            <li style="display:flex;gap:8px;font-size:13px;color:rgba(52,211,153,0.8);"><span style="color:#10b981;">↗</span>Data dictionaries for Encryption and Masking compliance</li>
+            <li style="display:flex;gap:8px;font-size:13px;color:rgba(52,211,153,0.8);"><span style="color:#10b981;">↗</span>Streamlined incident root cause analysis</li>
+          </ul>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <span style="padding:4px 10px;font-size:11px;border-radius:6px;background:rgba(255,255,255,0.05);color:#94a3b8;border:1px solid rgba(255,255,255,0.05);">Tidal Scheduler</span>
+          <span style="padding:4px 10px;font-size:11px;border-radius:6px;background:rgba(255,255,255,0.05);color:#94a3b8;border:1px solid rgba(255,255,255,0.05);">BigQuery</span>
+          <span style="padding:4px 10px;font-size:11px;border-radius:6px;background:rgba(255,255,255,0.05);color:#94a3b8;border:1px solid rgba(255,255,255,0.05);">Hive</span>
+        </div>
+      </div>
+
+      <div class="card-hover reveal" style="padding:32px;border-radius:16px;display:flex;flex-direction:column;">
+        <div class="grad-bg-violet-purple" style="width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:24px;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3 style="font-size:20px;font-weight:700;color:white;margin-bottom:4px;">EHR Your Way — Healthcare App</h3>
+        <p style="font-size:13px;color:#64748b;margin-bottom:16px;">KJ Systems</p>
+        <p style="color:#94a3b8;font-size:14px;line-height:1.7;margin-bottom:24px;">Supported a healthcare EHR application, resolving real-time user queries and building self-service documentation to reduce recurring support requests.</p>
+        <div style="margin-bottom:24px;flex:1;">
+          <ul style="display:flex;flex-direction:column;gap:8px;">
+            <li style="display:flex;gap:8px;font-size:13px;color:rgba(52,211,153,0.8);"><span style="color:#10b981;">↗</span>Reduced repeat support queries via user guides &amp; FAQs</li>
+            <li style="display:flex;gap:8px;font-size:13px;color:rgba(52,211,153,0.8);"><span style="color:#10b981;">↗</span>Identified recurring issue patterns from call data</li>
+          </ul>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <span style="padding:4px 10px;font-size:11px;border-radius:6px;background:rgba(255,255,255,0.05);color:#94a3b8;border:1px solid rgba(255,255,255,0.05);">Healthcare</span>
+          <span style="padding:4px 10px;font-size:11px;border-radius:6px;background:rgba(255,255,255,0.05);color:#94a3b8;border:1px solid rgba(255,255,255,0.05);">EHR Systems</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications" style="position:relative;padding:56px 0;background:#020617;">
+  <div class="section-divider"></div>
+  <div style="max-width:1152px;margin:0 auto;padding:0 24px;">
+
+    <div class="reveal" style="margin-bottom:40px;">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;"><div style="width:48px;height:1px;background:#3b82f6;"></div><span style="color:#60a5fa;font-size:14px;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;">Education</span></div>
+      <div class="card-hover" style="padding:32px;border-radius:16px;display:flex;align-items:center;gap:24px;flex-wrap:wrap;">
+        <div class="grad-bg-blue-emerald" style="width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        </div>
+        <div>
+          <h3 style="font-size:20px;font-weight:700;color:white;">B.Tech — Electronics and Computer Science Engineering</h3>
+          <p style="color:#60a5fa;font-weight:500;margin-top:4px;">KL University</p>
+          <p style="color:#64748b;font-size:14px;margin-top:4px;">Mar 2017 — May 2021</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;"><div style="width:48px;height:1px;background:#3b82f6;"></div><span style="color:#60a5fa;font-size:14px;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;">Certifications</span></div>
+      <h2 style="font-size:clamp(2rem,5vw,3rem);font-weight:800;color:white;margin-bottom:32px;">Credentials &amp; Learning</h2>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-bottom:48px;">
+      <div class="card-hover reveal" style="padding:24px;border-radius:16px;">
+        <div class="grad-bg-blue" style="width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></div>
+        <h3 style="font-weight:600;color:white;margin-bottom:8px;line-height:1.4;">Introduction to Artificial Intelligence</h3>
+        <p style="font-size:13px;color:#64748b;">Issued by IBM</p>
+      </div>
+      <div class="card-hover reveal" style="padding:24px;border-radius:16px;">
+        <div class="grad-bg-emerald" style="width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></div>
+        <h3 style="font-weight:600;color:white;margin-bottom:8px;line-height:1.4;">Industrial IoT on Google Cloud Platform</h3>
+        <p style="font-size:13px;color:#64748b;">Issued by Google</p>
+      </div>
+      <div class="card-hover reveal" style="padding:24px;border-radius:16px;">
+        <div class="grad-bg-violet" style="width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></div>
+        <h3 style="font-weight:600;color:white;margin-bottom:8px;line-height:1.4;">Introduction to Cybersecurity Tools &amp; Cyber Attacks</h3>
+        <p style="font-size:13px;color:#64748b;">Issued by IBM</p>
+      </div>
+      <div class="card-hover reveal" style="padding:24px;border-radius:16px;">
+        <div class="grad-bg-amber" style="width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></div>
+        <h3 style="font-weight:600;color:white;margin-bottom:8px;line-height:1.4;">Dart Technology</h3>
+        <p style="font-size:13px;color:#64748b;">Issued by JNTUH</p>
+      </div>
+      <div class="card-hover reveal" style="padding:24px;border-radius:16px;">
+        <div class="grad-bg-rose" style="width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></div>
+        <h3 style="font-weight:600;color:white;margin-bottom:8px;line-height:1.4;">Data Science and AI Applications in Automobile</h3>
+        <p style="font-size:13px;color:#64748b;">Issued by ISIEINDIA</p>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;"><div style="width:48px;height:1px;background:#3b82f6;"></div><span style="color:#60a5fa;font-size:14px;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;">Currently Pursuing</span></div>
+      <div class="card-hover" style="padding:24px;border-radius:16px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;">
+        <div class="grad-bg-blue-emerald" style="width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div style="flex:1;">
+          <h3 style="font-size:18px;font-weight:700;color:white;">Multi-Cloud DevSecOps</h3>
+          <p style="color:#60a5fa;font-size:14px;margin-top:2px;">Vcube Software Solutions</p>
+        </div>
+        <span style="padding:6px 14px;border-radius:999px;font-size:12px;font-weight:600;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.2);color:#34d399;">In Progress</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="position:relative;padding:56px 0;background:#020617;">
+  <div class="section-divider"></div>
+  <div style="position:relative;max-width:1152px;margin:0 auto;padding:0 24px;">
+    <div class="reveal">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;"><div style="width:48px;height:1px;background:#3b82f6;"></div><span style="color:#60a5fa;font-size:14px;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;">Get In Touch</span></div>
+      <h2 style="font-size:clamp(2rem,5vw,3rem);font-weight:800;color:white;margin-bottom:16px;">Let's Connect</h2>
+      <p style="color:#94a3b8;font-size:17px;margin-bottom:32px;max-width:600px;">Whether it's a new opportunity, a collaboration, or just to say hello — I'd love to hear from you.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;">
+      <div class="reveal-left" style="display:flex;flex-direction:column;gap:24px;">
+        <a href="mailto:radhagayathri.ks@gmail.com" class="contact-item">
+          <div class="contact-icon contact-icon-blue"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+          <div><p style="font-size:13px;color:#64748b;">Email</p><p style="color:white;font-weight:500;">radhagayathri.ks@gmail.com</p></div>
+        </a>
+        <a href="tel:+447824343851" class="contact-item">
+          <div class="contact-icon contact-icon-emerald"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.62 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+          <div><p style="font-size:13px;color:#64748b;">Phone</p><p style="color:white;font-weight:500;">(+44) 7824343851</p></div>
+        </a>
+        <div class="contact-item">
+          <div class="contact-icon contact-icon-violet"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div><p style="font-size:13px;color:#64748b;">Location</p><p style="color:white;font-weight:500;">Aberdeen, United Kingdom</p></div>
+        </div>
+        <a href="https://www.linkedin.com/in/radha-gayathri/" target="_blank" class="contact-item">
+          <div class="contact-icon contact-icon-cyan"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></div>
+          <div><p style="font-size:13px;color:#64748b;">LinkedIn</p><p style="color:white;font-weight:500;">linkedin.com/in/radha-gayathri</p></div>
+        </a>
+      </div>
+      <div class="reveal">
+        <form onsubmit="handleFormSubmit(event)">
+          <div style="margin-bottom:20px;"><label style="font-size:14px;color:#94a3b8;display:block;margin-bottom:8px;">Your Name</label><input class="dark-input" type="text" placeholder="John Doe" required /></div>
+          <div style="margin-bottom:20px;"><label style="font-size:14px;color:#94a3b8;display:block;margin-bottom:8px;">Email Address</label><input class="dark-input" type="email" placeholder="john@example.com" required /></div>
+          <div style="margin-bottom:24px;"><label style="font-size:14px;color:#94a3b8;display:block;margin-bottom:8px;">Message</label><textarea class="dark-input textarea" placeholder="Tell me about your opportunity..." required></textarea></div>
+          <button type="submit" class="btn-send" id="submit-btn">
+            <span id="btn-text" style="display:flex;align-items:center;justify-content:center;gap:8px;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              Send Message
+            </span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer style="background:#020617;border-top:1px solid rgba(255,255,255,0.05);">
+  <div style="max-width:1152px;margin:0 auto;padding:48px 24px;">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <div class="grad-bg-blue-emerald" style="width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+        </div>
+        <span style="color:white;font-weight:700;">Radha<span style="color:#60a5fa;">.dev</span></span>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <a href="mailto:radhagayathri.ks@gmail.com" style="width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;color:#94a3b8;text-decoration:none;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/radha-gayathri/" target="_blank" style="width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;color:#94a3b8;text-decoration:none;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+        <button onclick="window.scrollTo({top:0,behavior:'smooth'})" style="width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;color:#94a3b8;cursor:pointer;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+        </button>
+      </div>
+    </div>
+    <div style="margin-top:32px;padding-top:32px;border-top:1px solid rgba(255,255,255,0.05);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;">
+      <p style="font-size:14px;color:#334155;">© 2026 Radha Gayathri Kodeboyina. All rights reserved.</p>
+      <p style="font-size:14px;color:#334155;">Designed with precision. Built with purpose.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  function scrollTo(href) {
+    const el = document.querySelector(href);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  let menuOpen = false;
+  function toggleMenu() {
+    menuOpen = !menuOpen;
+    document.getElementById('mobile-menu').classList.toggle('open', menuOpen);
+    document.getElementById('menu-icon').style.display = menuOpen ? 'none' : 'block';
+    document.getElementById('close-icon').style.display = menuOpen ? 'block' : 'none';
+  }
+
+  const roles = ['DevOps Engineer', 'Cloud Infrastructure Specialist', 'CI/CD Pipeline Architect', 'Kubernetes Expert'];
+  let roleIndex = 0, charIndex = 0, deleting = false;
+  const typingEl = document.getElementById('typing-text');
+  function type() {
+    const current = roles[roleIndex];
+    if (!deleting && charIndex < current.length) { typingEl.textContent = current.slice(0, ++charIndex); setTimeout(type, 80); }
+    else if (!deleting && charIndex === current.length) { setTimeout(() => { deleting = true; type(); }, 2000); }
+    else if (deleting && charIndex > 0) { typingEl.textContent = current.slice(0, --charIndex); setTimeout(type, 40); }
+    else { deleting = false; roleIndex = (roleIndex + 1) % roles.length; setTimeout(type, 300); }
+  }
+  type();
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); } });
+  }, { threshold: 0.1, rootMargin: '-50px' });
+  document.querySelectorAll('.reveal, .reveal-left').forEach(el => observer.observe(el));
+
+  function handleFormSubmit(e) {
+    e.preventDefault();
+    const btn = document.getElementById('submit-btn');
+    const btnText = document.getElementById('btn-text');
+    btnText.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Message Sent!`;
+    btn.style.background = 'linear-gradient(to right, #059669, #10b981)';
+    e.target.reset();
+    setTimeout(() => {
+      btnText.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> Send Message`;
+      btn.style.background = '';
+    }, 4000);
+  }
+</script>
+
+</body>
+</html>
