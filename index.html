@@ -149,20 +149,20 @@
 <!-- NAVBAR -->
 <nav id="navbar">
   <div style="max-width:1280px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;">
-    <button onclick="scrollTo('#home')" style="display:flex;align-items:center;gap:8px;background:none;border:none;cursor:pointer;">
+    <button onclick="navigateTo('#home')" style="display:flex;align-items:center;gap:8px;background:none;border:none;cursor:pointer;">
       <div class="grad-bg-blue-emerald" style="width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;">
         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
       </div>
       <span style="color:white;font-weight:700;font-size:18px;">Radha<span style="color:#60a5fa;">.dev</span></span>
     </button>
     <div class="desktop-nav" style="display:flex;align-items:center;gap:4px;">
-      <button class="nav-link" onclick="scrollTo('#home')">Home</button>
-      <button class="nav-link" onclick="scrollTo('#about')">About</button>
-      <button class="nav-link" onclick="scrollTo('#skills')">Skills</button>
-      <button class="nav-link" onclick="scrollTo('#experience')">Experience</button>
-      <button class="nav-link" onclick="scrollTo('#projects')">Projects</button>
-      <button class="nav-link" onclick="scrollTo('#certifications')">Certifications</button>
-      <button class="nav-link" onclick="scrollTo('#contact')">Contact</button>
+      <button class="nav-link" onclick="navigateTo('#home')">Home</button>
+      <button class="nav-link" onclick="navigateTo('#about')">About</button>
+      <button class="nav-link" onclick="navigateTo('#skills')">Skills</button>
+      <button class="nav-link" onclick="navigateTo('#experience')">Experience</button>
+      <button class="nav-link" onclick="navigateTo('#projects')">Projects</button>
+      <button class="nav-link" onclick="navigateTo('#certifications')">Certifications</button>
+      <button class="nav-link" onclick="navigateTo('#contact')">Contact</button>
       <a href="#" target="_blank" style="margin-left:12px;padding:8px 20px;font-size:14px;font-weight:500;color:white;background:linear-gradient(to right,#2563eb,#3b82f6);border-radius:8px;text-decoration:none;box-shadow:0 5px 20px rgba(59,130,246,0.2);">Resume ↓</a>
     </div>
     <button class="mobile-toggle" onclick="toggleMenu()" style="background:none;border:none;color:white;padding:8px;cursor:pointer;">
@@ -172,13 +172,13 @@
   </div>
   <div id="mobile-menu" style="background:rgba(2,6,23,0.97);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,0.05);">
     <div style="padding:16px 24px;display:flex;flex-direction:column;gap:4px;">
-      <button class="nav-link" style="text-align:left;width:100%;padding:12px 16px;" onclick="scrollTo('#home');toggleMenu()">Home</button>
-      <button class="nav-link" style="text-align:left;width:100%;padding:12px 16px;" onclick="scrollTo('#about');toggleMenu()">About</button>
-      <button class="nav-link" style="text-align:left;width:100%;padding:12px 16px;" onclick="scrollTo('#skills');toggleMenu()">Skills</button>
-      <button class="nav-link" style="text-align:left;width:100%;padding:12px 16px;" onclick="scrollTo('#experience');toggleMenu()">Experience</button>
-      <button class="nav-link" style="text-align:left;width:100%;padding:12px 16px;" onclick="scrollTo('#projects');toggleMenu()">Projects</button>
-      <button class="nav-link" style="text-align:left;width:100%;padding:12px 16px;" onclick="scrollTo('#certifications');toggleMenu()">Certifications</button>
-      <button class="nav-link" style="text-align:left;width:100%;padding:12px 16px;" onclick="scrollTo('#contact');toggleMenu()">Contact</button>
+      <button class="nav-link" style="text-align:left;width:100%;padding:12px 16px;" onclick="navigateTo('#home');toggleMenu()">Home</button>
+      <button class="nav-link" style="text-align:left;width:100%;padding:12px 16px;" onclick="navigateTo('#about');toggleMenu()">About</button>
+      <button class="nav-link" style="text-align:left;width:100%;padding:12px 16px;" onclick="navigateTo('#skills');toggleMenu()">Skills</button>
+      <button class="nav-link" style="text-align:left;width:100%;padding:12px 16px;" onclick="navigateTo('#experience');toggleMenu()">Experience</button>
+      <button class="nav-link" style="text-align:left;width:100%;padding:12px 16px;" onclick="navigateTo('#projects');toggleMenu()">Projects</button>
+      <button class="nav-link" style="text-align:left;width:100%;padding:12px 16px;" onclick="navigateTo('#certifications');toggleMenu()">Certifications</button>
+      <button class="nav-link" style="text-align:left;width:100%;padding:12px 16px;" onclick="navigateTo('#contact');toggleMenu()">Contact</button>
     </div>
   </div>
 </nav>
@@ -210,7 +210,7 @@
       </span>
       <span style="display:flex;align-items:center;gap:8px;">
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-        radhagayathri.ks@gmail.com
+        <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="166477727e7771776f77627e647f387d6556717b777f7a3875797b">[email&#160;protected]</a>
       </span>
       <a href="https://www.linkedin.com/in/radha-gayathri/" target="_blank" style="display:flex;align-items:center;gap:8px;color:#64748b;text-decoration:none;transition:color 0.3s;" onmouseover="this.style.color='#60a5fa'" onmouseout="this.style.color='#64748b'">
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
@@ -224,8 +224,8 @@
       </span>
     </div>
     <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px;">
-      <button class="btn-primary" onclick="scrollTo('#experience')">View My Work</button>
-      <button class="btn-outline" onclick="scrollTo('#contact')">Get In Touch</button>
+      <button class="btn-primary" onclick="navigateTo('#experience')">View My Work</button>
+      <button class="btn-outline" onclick="navigateTo('#contact')">Get In Touch</button>
     </div>
   </div>
   <div style="position:absolute;bottom:40px;left:50%;transform:translateX(-50%);" class="animate-bounce-y">
@@ -579,9 +579,9 @@
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;">
       <div class="reveal-left" style="display:flex;flex-direction:column;gap:24px;">
-        <a href="mailto:radhagayathri.ks@gmail.com" class="contact-item">
+        <a href="/cdn-cgi/l/email-protection#acdecdc8c4cdcbcdd5cdd8c4dec582c7dfeccbc1cdc5c082cfc3c1" class="contact-item">
           <div class="contact-icon contact-icon-blue"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
-          <div><p style="font-size:13px;color:#64748b;">Email</p><p style="color:white;font-weight:500;">radhagayathri.ks@gmail.com</p></div>
+          <div><p style="font-size:13px;color:#64748b;">Email</p><p style="color:white;font-weight:500;"><span class="__cf_email__" data-cfemail="047665606c6563657d65706c766d2a6f77446369656d682a676b69">[email&#160;protected]</span></p></div>
         </a>
         <a href="tel:+447824343851" class="contact-item">
           <div class="contact-icon contact-icon-emerald"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.62 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
@@ -624,7 +624,7 @@
         <span style="color:white;font-weight:700;">Radha<span style="color:#60a5fa;">.dev</span></span>
       </div>
       <div style="display:flex;align-items:center;gap:12px;">
-        <a href="mailto:radhagayathri.ks@gmail.com" style="width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;color:#94a3b8;text-decoration:none;">
+        <a href="/cdn-cgi/l/email-protection#ef9d8e8b878e888e968e9b879d86c1849caf88828e8683c18c8082" style="width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;color:#94a3b8;text-decoration:none;">
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
         </a>
         <a href="https://www.linkedin.com/in/radha-gayathri/" target="_blank" style="width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;color:#94a3b8;text-decoration:none;">
@@ -642,12 +642,12 @@
   </div>
 </footer>
 
-<script>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
   window.addEventListener('scroll', () => {
     document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
   });
 
-  function scrollTo(href) {
+  function navigateTo(href) {
     const el = document.querySelector(href);
     if (el) el.scrollIntoView({ behavior: 'smooth' });
   }
@@ -682,14 +682,4 @@
     const btn = document.getElementById('submit-btn');
     const btnText = document.getElementById('btn-text');
     btnText.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Message Sent!`;
-    btn.style.background = 'linear-gradient(to right, #059669, #10b981)';
-    e.target.reset();
-    setTimeout(() => {
-      btnText.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> Send Message`;
-      btn.style.background = '';
-    }, 4000);
-  }
-</script>
-
-</body>
-</html>
+    btn.style.background = 'linear-gradient(to right, #059669, #10b9
